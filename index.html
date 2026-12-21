@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b3b25">
+  <meta name="description" content="Good Coffee. Better Mood. – CAFE DAR 27">
+  <title>CAFE DAR 27 | Good Coffee. Better Mood.</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">☕</span><span>CAFE DAR 27</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home"><b data-i18n="nav_home">الرئيسية</b><small data-i18n="nav_home_s">Home</small></a>
+      <a href="#menu"><b data-i18n="nav_menu">المنيو</b><small data-i18n="nav_menu_s">Menu</small></a>
+      <a href="#about"><b data-i18n="nav_story">قصتنا</b><small data-i18n="nav_story_s">Our Story</small></a>
+      <a href="#visit"><b data-i18n="nav_visit">زورونا</b><small data-i18n="nav_visit_s">Visit Us</small></a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Language"><button type="button" class="active" data-lang="ar">AR</button><button type="button" data-lang="en">EN</button></div>
+      <button class="menu-toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-label="Cafe Dar 27">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="slide" style="background-image:url('images/cafe-background.jpg')"></div>
+        <div class="slide" style="background-image:url('images/hero2.jpg')"></div>
+        <div class="slide" style="background-image:url('images/hero3.jpg')"></div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">CAFE DAR 27</p>
+        <h1>Good Coffee.<br><em>Better Mood.</em></h1>
+        <p class="hero-copy" data-i18n="hero_copy">قهوة مميزة .. لأوقات أجمل</p>
+        <div class="hero-buttons">
+          <a class="gold-button" href="#menu">☕ <span data-i18n="order">اطلب الآن</span> <span aria-hidden="true" data-i18n="arrow">←</span></a>
+          <a class="ghost-button" href="#visit" data-i18n="discover">اكتشف المكان</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="pickup-bar">
+      <span class="pickup-label" data-i18n="pickup_label">اختر طريقة الاستلام:</span>
+      <span class="pickup-active" data-i18n="pickup_active">✓ استلام من الكافية</span>
+      <span class="pickup-off">🛵 <span data-i18n="delivery">نوفرلك توصيل للمنزل</span> <small data-i18n="unavail">(غير متاح حالياً)</small></span>
+    </div>
+
+    <section class="showcase" id="showcase" aria-label="مشروباتنا المميزة">
+      <div class="floaters" id="floaters" aria-hidden="true"></div>
+      <button class="sc-arrow" id="scPrev" aria-label="السابق">›</button>
+      <div class="sc-stage" id="scStage">
+        <img class="sc-img" id="scImg" alt="">
+        <div class="sc-text" id="scText">
+          <small id="scEn"></small>
+          <h2 id="scName"></h2>
+          <p id="scDesc"></p>
+          <a class="gold-button" href="#menu">☕ <span data-i18n="order">اطلب الآن</span></a>
+        </div>
+      </div>
+      <button class="sc-arrow" id="scNext" aria-label="التالي">‹</button>
+      <div class="sc-dots" id="scDots"></div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-wrap">
+        <div class="menu-title">
+          <h2 data-i18n="menu_title">قائمة المنيو</h2>
+          <span data-i18n="menu_title_s">Our Menu</span>
+        </div>
+        <div class="category-tabs" role="tablist" aria-label="Menu categories">
+          <button class="category-tab active" data-category="all" role="tab" aria-selected="true" data-i18n="tab_all">الكل</button>
+          <button class="category-tab" data-category="hot" role="tab" aria-selected="false" data-i18n="tab_hot">المشروبات الساخنة</button>
+          <button class="category-tab" data-category="cold-coffee" role="tab" aria-selected="false" data-i18n="tab_cold-coffee">القهوة الباردة</button>
+          <button class="category-tab" data-category="smoothies" role="tab" aria-selected="false" data-i18n="tab_smoothies">السموذيات</button>
+          <button class="category-tab" data-category="frappe" role="tab" aria-selected="false" data-i18n="tab_frappe">الفرابيه</button>
+          <button class="category-tab" data-category="mojito" role="tab" aria-selected="false" data-i18n="tab_mojito">الموهيتو</button>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="info-section section-wrap" id="about">
+      <article class="story-card">
+        <img class="story-img" src="images/cafe-interior.jpg" alt="" onerror="this.remove()">
+        <div class="story-text">
+          <h2 data-i18n="story_title">قصتنا</h2>
+          <span class="en-sub" data-i18n="story_sub">Our Story</span>
+          <p data-i18n="story_p">في CAFE DAR 27 نؤمن أن القهوة أكثر من مجرد مشروب .. إنها تجربة مليئة بالراحة والهدوء والتميز.</p>
+          <a class="dark-button" href="#visit"><span data-i18n="story_btn">تعرف على قصتنا</span> <span aria-hidden="true" data-i18n="arrow">←</span></a>
+        </div>
+      </article>
+
+      <aside class="visit-card" id="visit">
+        <div class="visit-col">
+          <h3 data-i18n="hours_h">ساعات العمل</h3>
+          <p class="hours-row"><span data-i18n="hours_daily">كل الأيام</span><b data-i18n="hours_daily_t">8:00 صباحاً – 1:00 ليلاً</b></p>
+          <p class="hours-row"><span data-i18n="hours_fri">الجمعة</span><b data-i18n="hours_fri_t">2:00 ظهراً – 1:00 ليلاً</b></p>
+          <h3 data-i18n="location_h">موقعنا</h3>
+          <p data-i18n="location_v">بغداد، العراق</p>
+        </div>
+        <div class="visit-col social-col">
+          <h3 data-i18n="follow">تابعونا</h3>
+          <div class="socials">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="TikTok">TT</a>
+            <a href="#" aria-label="X">X</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <a class="brand" href="#home"><span class="brand-mark">☕</span>
+      <span>CAFE DAR 27<small>Good Coffee. Better Mood.</small></span></a>
+    <nav class="footer-nav">
+      <a href="#home" data-i18n="nav_home">الرئيسية</a><a href="#menu" data-i18n="nav_menu">المنيو</a><a href="#about" data-i18n="nav_story">قصتنا</a><a href="#visit" data-i18n="f_contact">تواصل معنا</a>
+    </nav>
+    <a class="newsletter" href="#" data-i18n="newsletter">✉ اشترك في نشرتنا</a>
+    <span class="copyright">© <span id="year"></span> CAFE DAR 27</span>
+  </footer>
+
+  <button class="cart-fab" id="cartFab" aria-label="فتح سلة الطلب">🛒 <b data-i18n="cart_label">السلة</b> <span id="cartCount">0</span></button>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة الطلب" aria-hidden="true">
+    <div class="drawer-heading">
+      <div><div class="section-kicker" data-i18n="drawer_kicker">طلبك</div><h2 data-i18n="drawer_title">سلة الطلب</h2></div>
+      <button class="close-drawer" id="closeDrawer" aria-label="إغلاق السلة">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty">
+      <span>☕</span>
+      <p data-i18n="cart_empty_p">سلتك فارغة حالياً، اختار شي تحبه من المنيو.</p>
+      <button class="text-button" data-scroll-menu data-i18n="see_menu">شوف المنيو ←</button>
+    </div>
+    <div class="cart-summary" id="cartSummary">
+      <div class="summary-row"><span data-i18n="total">المجموع</span><strong id="cartSubtotal">٠ د.ع</strong></div>
+      <p class="order-note" data-i18n="order_note">هذه معاينة للمنيو. إرسال الطلب والدفع الإلكتروني غير مفعّلين حالياً.</p>
+      <button class="checkout-button" id="reviewOrder"><span data-i18n="review">مراجعة الطلب</span> <span data-i18n="arrow">←</span></button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
