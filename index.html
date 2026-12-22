@@ -7,6 +7,8 @@
   <meta name="description" content="Good Coffee. Better Mood. – CAFE DAR 27">
   <title>CAFE DAR 27 | Good Coffee. Better Mood.</title>
   <link rel="stylesheet" href="style.css">
+  <script src="firebase-config.js" defer></script>
+  <script src="menu-data.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -132,10 +134,24 @@
       <p data-i18n="cart_empty_p">سلتك فارغة حالياً، اختار شي تحبه من المنيو.</p>
       <button class="text-button" data-scroll-menu data-i18n="see_menu">شوف المنيو ←</button>
     </div>
+    <div class="order-done" id="orderDone" hidden>
+      <span class="done-icon" aria-hidden="true">✅</span>
+      <h3 data-i18n="done_title">تم إرسال طلبك ✅</h3>
+      <p><span data-i18n="done_p">الكاشير استلم طلبك وراح يجهّزه. رقم طلبك:</span> <b id="orderDoneCode"></b></p>
+      <button class="text-button" id="newOrderBtn" data-i18n="new_order">طلب جديد</button>
+    </div>
     <div class="cart-summary" id="cartSummary">
       <div class="summary-row"><span data-i18n="total">المجموع</span><strong id="cartSubtotal">٠ د.ع</strong></div>
-      <p class="order-note" data-i18n="order_note">هذه معاينة للمنيو. إرسال الطلب والدفع الإلكتروني غير مفعّلين حالياً.</p>
-      <button class="checkout-button" id="reviewOrder"><span data-i18n="review">مراجعة الطلب</span> <span data-i18n="arrow">←</span></button>
+      <div class="order-fields">
+        <label class="order-field"><span data-i18n="table_label">رقم الطاولة</span>
+          <input id="tableInput" type="text" inputmode="numeric" maxlength="10" autocomplete="off" data-i18n-ph="table_ph" placeholder="مثال: 5" required></label>
+        <label class="order-field"><span data-i18n="name_label">الاسم (اختياري)</span>
+          <input id="nameInput" type="text" maxlength="40" autocomplete="off" data-i18n-ph="name_ph" placeholder="اسمك"></label>
+        <label class="order-field"><span data-i18n="note_label">ملاحظات (اختياري)</span>
+          <input id="noteInput" type="text" maxlength="200" autocomplete="off" data-i18n-ph="note_ph" placeholder="مثال: بدون سكر"></label>
+      </div>
+      <p class="order-note" data-i18n="order_note">اكتب رقم الطاولة وأرسل طلبك، ويوصل للكاشير مباشرة. الدفع عند الكاشير.</p>
+      <button class="checkout-button" id="reviewOrder"><span data-i18n="review">إرسال الطلب</span> <span data-i18n="arrow">←</span></button>
     </div>
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
