@@ -1,87 +1,3 @@
-const products = [
-  // المشروبات الساخنة
-  ['nescafe', 'نسكافيه', 4000, 'hot', '☕'],
-  ['hot-cappuccino', 'كابتشينو', 4000, 'hot', '☕'],
-  ['flat-white', 'فلات وايت', 4500, 'hot', '☕'],
-  ['cortado', 'كورتادو', 4000, 'hot', '☕'],
-  ['hot-chocolate', 'هوت شوكليت', 4000, 'hot', '🍫'],
-  ['mocha', 'موكا', 5000, 'hot', '☕'],
-  ['caramel-macchiato', 'كراميل مكياتو', 4500, 'hot', '🍯'],
-  ['turkish-coffee', 'قهوة تركية', 2000, 'hot', '☕'],
-  ['french-coffee', 'قهوة فرنسية', 4000, 'hot', '☕'],
-  ['espresso', 'إسبريسو', 3000, 'hot', '☕'],
-  ['ristretto', 'ريستريتو', 3500, 'hot', '☕'],
-  ['espresso-macchiato', 'إسبريسو ميكاتو', 4000, 'hot', '☕'],
-  ['lungo', 'لونغو', 4000, 'hot', '☕'],
-  ['americano', 'أمريكانو', 4000, 'hot', '☕'],
-
-  // المشروبات الباردة
-  ['iced-vanilla-latte', 'آيس لاتيه فانيلا', 4500, 'cold-coffee', '🧊'],
-  ['iced-caramel-latte', 'آيس لاتيه كراميل', 4500, 'cold-coffee', '🧊'],
-  ['iced-hazelnut-latte', 'آيس لاتيه بندق', 4500, 'cold-coffee', '🧊'],
-  ['iced-spanish-latte', 'آيس لاتيه سبانش', 4500, 'cold-coffee', '🧊'],
-  ['iced-coconut-latte', 'آيس لاتيه جوز الهند', 4500, 'cold-coffee', '🥥'],
-  ['iced-caramel-macchiato', 'آيس كراميل مكياتو', 4500, 'cold-coffee', '🧊'],
-  ['iced-chocolate', 'آيس شوكليت', 4500, 'cold-coffee', '🍫'],
-  ['iced-mocha', 'آيس موكا', 5000, 'cold-coffee', '🧊'],
-  ['ice-americano', 'آيس أمريكانو', 5000, 'cold-coffee', '🧋'],
-
-  // السموذيات
-  ['mango-smoothie', 'سموذي مانجو', 5000, 'smoothies', '🥭'],
-  ['strawberry-smoothie', 'سموذي فراولة', 5000, 'smoothies', '🍓'],
-  ['blueberry-smoothie', 'سموذي توت أزرق', 5000, 'smoothies', '🫐'],
-  ['mango-strawberry-smoothie', 'سموذي مانجو وفراولة (ميكس)', 5000, 'smoothies', '🍓'],
-  ['passion-smoothie', 'سموذي باشن فروت', 5000, 'smoothies', '🍹'],
-  ['passion-strawberry-smoothie', 'سموذي باشن فروت ستروبيري', 5000, 'smoothies', '🍓'],
-  ['tropical-smoothie', 'سموذي تروبيكال', 5000, 'smoothies', '🍍'],
-
-  // الفرابيه
-  ['frappe-vanilla-blueberry', 'فرابيه فانيلا بلو بيري', 5000, 'frappe', '🫐'],
-  ['frappe-strawberry', 'فرابيه فراولة', 5000, 'frappe', '🍓'],
-  ['frappe-pistachio', 'فرابيه بستاشيو', 5000, 'frappe', '🥤'],
-  ['frappe-lotus', 'فرابيه لوتس', 5000, 'frappe', '🍪'],
-  ['frappe-mocha', 'فرابيه موكا', 5000, 'frappe', '🥤'],
-  ['frappe-white-mocha', 'فرابيه وايت موكا', 5000, 'frappe', '🥤'],
-  ['frappe-caramel', 'فرابيه كراميل', 5000, 'frappe', '🍯'],
-
-  // الموهيتو
-  ['mojito-strawberry', 'موهيتو فراولة', 5000, 'mojito', '🍓'],
-  ['mojito-blueberry', 'موهيتو توت أزرق', 5000, 'mojito', '🫐'],
-  ['mojito-summer-fresh', 'موهيتو سمر فرش', 5000, 'mojito', '🍋'],
-  ['mojito-mango', 'موهيتو مانجو', 5000, 'mojito', '🥭'],
-  ['mojito-pomegranate', 'موهيتو رمان', 5000, 'mojito', '🍹'],
-  ['mojito-passion', 'موهيتو باشن فروت', 5000, 'mojito', '🍹']
-].map(([id, name, price, category, icon]) => ({
-  id,
-  name,
-  price,
-  category,
-  icon
-}));
-
-
-// ===== English names (عدّل أي اسم من هنا) =====
-const EN_NAMES = {
-  'nescafe': 'Nescafé', 'hot-cappuccino': 'Cappuccino', 'flat-white': 'Flat White', 'cortado': 'Cortado',
-  'hot-chocolate': 'Hot Chocolate', 'mocha': 'Mocha', 'caramel-macchiato': 'Caramel Macchiato',
-  'turkish-coffee': 'Turkish Coffee', 'french-coffee': 'French Coffee', 'espresso': 'Espresso',
-  'ristretto': 'Ristretto', 'espresso-macchiato': 'Espresso Macchiato', 'lungo': 'Lungo', 'americano': 'Americano',
-  'iced-vanilla-latte': 'Iced Vanilla Latte', 'iced-caramel-latte': 'Iced Caramel Latte',
-  'iced-hazelnut-latte': 'Iced Hazelnut Latte', 'iced-spanish-latte': 'Iced Spanish Latte',
-  'iced-coconut-latte': 'Iced Coconut Latte', 'iced-caramel-macchiato': 'Iced Caramel Macchiato',
-  'iced-chocolate': 'Iced Chocolate', 'iced-mocha': 'Iced Mocha', 'ice-americano': 'Iced Americano',
-  'mango-smoothie': 'Mango Smoothie', 'strawberry-smoothie': 'Strawberry Smoothie',
-  'blueberry-smoothie': 'Blueberry Smoothie', 'mango-strawberry-smoothie': 'Mango & Strawberry Smoothie (Mix)',
-  'passion-smoothie': 'Passion Fruit Smoothie', 'passion-strawberry-smoothie': 'Passion Fruit Strawberry Smoothie',
-  'tropical-smoothie': 'Tropical Smoothie',
-  'frappe-vanilla-blueberry': 'Vanilla Blueberry Frappé', 'frappe-strawberry': 'Strawberry Frappé',
-  'frappe-pistachio': 'Pistachio Frappé', 'frappe-lotus': 'Lotus Frappé', 'frappe-mocha': 'Mocha Frappé',
-  'frappe-white-mocha': 'White Mocha Frappé', 'frappe-caramel': 'Caramel Frappé',
-  'mojito-strawberry': 'Strawberry Mojito', 'mojito-blueberry': 'Blueberry Mojito',
-  'mojito-summer-fresh': 'Summer Fresh Mojito', 'mojito-mango': 'Mango Mojito',
-  'mojito-pomegranate': 'Pomegranate Mojito', 'mojito-passion': 'Passion Fruit Mojito'
-};
-
 // ===== Interface text =====
 const T = {
   ar: {
@@ -101,8 +17,16 @@ const T = {
     f_contact: 'تواصل معنا',
     cart_label: 'السلة', drawer_kicker: 'طلبك', drawer_title: 'سلة الطلب',
     cart_empty_p: 'سلتك فارغة حالياً، اختار شي تحبه من المنيو.', see_menu: 'شوف المنيو ←',
-    total: 'المجموع', order_note: 'هذه معاينة للمنيو. إرسال الطلب والدفع الإلكتروني غير مفعّلين حالياً.',
-    review: 'مراجعة الطلب', currency: 'د.ع', each: 'للحبة',
+    total: 'المجموع', order_note: 'اكتب رقم الطاولة وأرسل طلبك، ويوصل للكاشير مباشرة. الدفع عند الكاشير.',
+    review: 'إرسال الطلب',
+    table_label: 'رقم الطاولة', name_label: 'الاسم (اختياري)', note_label: 'ملاحظات (اختياري)',
+    table_ph: 'مثال: 5', name_ph: 'اسمك', note_ph: 'مثال: بدون سكر',
+    sending: 'جاري الإرسال...', done_title: 'تم إرسال طلبك ✅',
+    done_p: 'الكاشير استلم طلبك وراح يجهّزه. رقم طلبك:', new_order: 'طلب جديد',
+    err_table: 'اكتب رقم الطاولة (حتى 10 خانات)',
+    err_send: 'ما كدرنا نرسل الطلب، تأكد من الإنترنت وحاول مرة ثانية',
+    err_notready: 'الطلب الإلكتروني لسه مو مفعّل، اطلب من الكاشير مباشرة',
+    err_wait: 'انتظر لحظات قبل إرسال طلب ثاني', currency: 'د.ع', each: 'للحبة',
     added: n => `انضاف ${n} للسلة`,
     review_toast: 'إرسال الطلب يحتاج ربط الموقع بخادم لاحقاً'
   },
@@ -123,8 +47,16 @@ const T = {
     f_contact: 'Contact Us',
     cart_label: 'Cart', drawer_kicker: 'YOUR ORDER', drawer_title: 'Your Cart',
     cart_empty_p: 'Your cart is empty. Pick something you like from the menu.', see_menu: 'See the menu →',
-    total: 'Total', order_note: 'This is a menu preview. Order submission and online payment are not enabled yet.',
-    review: 'Review order', currency: 'IQD', each: 'each',
+    total: 'Total', order_note: 'Enter your table number and send your order. It goes straight to the cashier. Pay at the cashier.',
+    review: 'Send order',
+    table_label: 'Table number', name_label: 'Name (optional)', note_label: 'Notes (optional)',
+    table_ph: 'e.g. 5', name_ph: 'Your name', note_ph: 'e.g. no sugar',
+    sending: 'Sending...', done_title: 'Order sent ✅',
+    done_p: 'The cashier received your order and will prepare it. Your order number:', new_order: 'New order',
+    err_table: 'Enter your table number (up to 10 characters)',
+    err_send: 'Could not send the order. Check your internet and try again',
+    err_notready: 'Online ordering is not enabled yet. Please order at the cashier',
+    err_wait: 'Please wait a moment before sending another order', currency: 'IQD', each: 'each',
     added: n => `${n} added to cart`,
     review_toast: 'Submitting orders needs a server connection (coming later)'
   }
@@ -136,6 +68,7 @@ const t = key => T[lang][key];
 const pname = item => lang === 'en' ? (EN_NAMES[item.id] || item.name) : item.name;
 
 const cart = new Map();
+let doneCode = '';
 const productGrid = document.querySelector('#productGrid');
 const money = amount =>
   `${new Intl.NumberFormat('en-US').format(amount)} ${t('currency')}`;
@@ -177,8 +110,10 @@ function updateCart() {
   );
 
   document.querySelector('#cartCount').textContent = count;
-  document.querySelector('#cartEmpty').hidden = count > 0;
+  const done = !!doneCode;
+  document.querySelector('#cartEmpty').hidden = count > 0 || done;
   document.querySelector('#cartSummary').hidden = count === 0;
+  document.querySelector('#orderDone').hidden = !done;
 
   document.querySelector('#cartItems').innerHTML = entries.map(({item, qty}) => `
     <div class="cart-row">
@@ -237,7 +172,7 @@ productGrid.addEventListener('click', event => {
   if (!button) return;
 
   const id = button.dataset.add;
-  cart.set(id, (cart.get(id) || 0) + 1);
+  cart.set(id, Math.min(20, (cart.get(id) || 0) + 1));
   updateCart();
 
   const product = products.find(item => item.id === id);
@@ -254,7 +189,7 @@ document.querySelector('#cartItems').addEventListener('click', event => {
   if (next <= 0) {
     cart.delete(id);
   } else {
-    cart.set(id, next);
+    cart.set(id, Math.min(20, next));
   }
 
   updateCart();
@@ -272,8 +207,10 @@ document.querySelectorAll('[data-scroll-menu]').forEach(button => {
   });
 });
 
-document.querySelector('#reviewOrder').addEventListener('click', () => {
-  showToast(t('review_toast'));
+document.querySelector('#reviewOrder').addEventListener('click', () => sendOrder());
+document.querySelector('#newOrderBtn').addEventListener('click', () => {
+  doneCode = '';
+  updateCart();
 });
 
 document.querySelector('#menuToggle').addEventListener('click', event => {
@@ -290,6 +227,87 @@ document.querySelectorAll('#mainNav a').forEach(link => {
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 
+/* ============================================================
+   إرسال الطلب للكاشير (Firebase Firestore - مجاني)
+   الإعدادات بملف firebase-config.js
+   ============================================================ */
+const FB_VERSION = '10.12.2';
+let dbPromise = null;
+let lastSent = 0;
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const el = document.createElement('script');
+    el.src = src; el.onload = resolve; el.onerror = () => reject({ code: 'load' });
+    document.head.appendChild(el);
+  });
+}
+
+function firebaseReady() {
+  const c = window.FIREBASE_CONFIG;
+  return !!(c && c.projectId && c.apiKey && !/PASTE/i.test(c.apiKey + c.projectId));
+}
+
+function getDb() {
+  if (!firebaseReady()) return Promise.reject({ code: 'not_ready' });
+  if (!dbPromise) {
+    dbPromise = (async () => {
+      const base = `https://www.gstatic.com/firebasejs/${FB_VERSION}`;
+      await loadScript(`${base}/firebase-app-compat.js`);
+      await loadScript(`${base}/firebase-firestore-compat.js`);
+      if (!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
+      const db = firebase.firestore();
+      db.settings({ experimentalAutoDetectLongPolling: true, merge: true });
+      return db;
+    })().catch(e => { dbPromise = null; throw e; });
+  }
+  return dbPromise;
+}
+
+async function sendOrder() {
+  if (!cart.size) return;
+  const tableEl = document.querySelector('#tableInput');
+  const table = tableEl.value.trim();
+  if (!/^[0-9A-Za-z\u0600-\u06FF\u0660-\u0669 -]{1,10}$/.test(table)) {
+    showToast(t('err_table')); tableEl.focus(); return;
+  }
+  if (Date.now() - lastSent < 15000) { showToast(t('err_wait')); return; }
+
+  const btn = document.querySelector('#reviewOrder');
+  const label = btn.innerHTML;
+  btn.disabled = true; btn.textContent = t('sending');
+  const items = [...cart.entries()].map(([id, qty]) => ({ id, qty }));
+  const data = {
+    table,
+    name: document.querySelector('#nameInput').value.trim().slice(0, 40),
+    note: document.querySelector('#noteInput').value.trim().slice(0, 200),
+    items,
+    status: 'new'
+  };
+  try {
+    const db = await getDb();
+    data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+    const ref = await Promise.race([
+      db.collection('orders').add(data),
+      new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), 15000))
+    ]);
+    lastSent = Date.now();
+    doneCode = ref.id.slice(-4).toUpperCase();
+    document.querySelector('#orderDoneCode').textContent = '#' + doneCode;
+    cart.clear();
+    document.querySelector('#noteInput').value = '';
+    updateCart();
+  } catch (e) {
+    showToast(t(e && e.code === 'not_ready' ? 'err_notready' : 'err_send'));
+  } finally {
+    btn.disabled = false; btn.innerHTML = label;
+    if (!btn.querySelector('[data-i18n]')) applyLang();
+  }
+}
+
+document.querySelector('#cartFab').addEventListener('click', () => { getDb().catch(() => {}); });
+
+
 function applyLang(next) {
   if (next) {
     lang = next;
@@ -302,6 +320,10 @@ function applyLang(next) {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const value = T[lang][el.dataset.i18n];
     if (typeof value === 'string') el.textContent = value;
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const value = T[lang][el.dataset.i18nPh];
+    if (typeof value === 'string') el.placeholder = value;
   });
   document.querySelectorAll('[data-lang]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
