@@ -220,8 +220,6 @@ footer {
 }
 .footer-nav { display: flex; gap: 26px; font-size: 14px; }
 .footer-nav a:hover { color: var(--gold); }
-.newsletter { border: 1.5px solid var(--gold); color: var(--gold); padding: 11px 22px; border-radius: 30px; font-size: 14px; font-weight: 700; }
-.newsletter:hover { background: var(--gold); color: var(--olive-dark); }
 .copyright { font-size: 11px; opacity: .7; width: 100%; text-align: center; }
 
 /* ===== Cart ===== */
@@ -423,3 +421,25 @@ html[dir="ltr"] .social-col { border-right: 0; border-left: 1px solid var(--line
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* العنوان: يتبع اتجاه اللغة (عربي من اليمين) */
+.visit-card p[data-i18n="location_v"] { direction: inherit; text-align: start; }
+
+/* ===== إرسال الطلب للكاشير ===== */
+.order-fields { display: grid; gap: 10px; margin: 14px 0 6px; }
+.order-field { display: grid; gap: 4px; font-size: 13px; color: var(--muted); font-weight: 700; }
+.order-field input {
+  font: inherit; font-weight: 500; color: var(--ink); background: #fff;
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; width: 100%;
+}
+.order-field input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.checkout-button:disabled { opacity: .6; cursor: default; }
+.order-done { text-align: center; padding: 40px 20px; display: grid; gap: 10px; justify-items: center; }
+.order-done[hidden] { display: none; }
+.order-done .done-icon { font-size: 52px; }
+.order-done h3 { margin: 0; font-size: 22px; color: var(--olive-dark); }
+.order-done p { margin: 0; color: var(--muted); line-height: 1.8; }
+.order-done b { display: block; font-size: 30px; letter-spacing: 2px; color: var(--olive-dark); direction: ltr; }
+
+/* العناصر المخفية تبقى مخفية */
+[hidden] { display: none !important; }

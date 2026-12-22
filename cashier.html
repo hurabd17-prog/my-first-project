@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#35351f">
+  <title>الكاشير | CAFE DAR 27</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="cashier.css">
+  <script src="firebase-config.js" defer></script>
+  <script src="menu-data.js" defer></script>
+  <script src="cashier.js" defer></script>
+</head>
+<body>
+  <section id="loginView" class="login" hidden>
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <div class="logo">☕</div>
+      <h1>CAFE DAR 27</h1>
+      <p>شاشة الكاشير</p>
+      <input id="emailInput" type="email" dir="ltr" placeholder="البريد (Email)" autocomplete="username" required>
+      <input id="passInput" type="password" dir="ltr" placeholder="كلمة السر" autocomplete="current-password" required>
+      <button class="btn gold" type="submit">دخول</button>
+      <div id="loginError" class="error" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="appView" hidden>
+    <header class="top">
+      <b>🔔 الطلبات</b>
+      <span id="conn" class="conn">…</span>
+      <span class="spacer"></span>
+      <button id="soundBtn" class="btn ghost" type="button">🔇 فعّل الصوت</button>
+      <button id="logoutBtn" class="btn ghost" type="button">خروج</button>
+    </header>
+    <main>
+      <div id="empty" class="empty" hidden>ماكو طلبات حالياً ☕</div>
+      <div class="cols">
+        <section><h2>جديد <span id="cNew" class="count">0</span></h2><div id="colNew" class="list"></div></section>
+        <section><h2>قيد التحضير <span id="cPrep" class="count">0</span></h2><div id="colPrep" class="list"></div></section>
+        <section><h2>جاهز <span id="cReady" class="count">0</span></h2><div id="colReady" class="list"></div></section>
+      </div>
+      <details class="done-box"><summary>المنتهية / الملغية (<span id="cDone">0</span>)</summary><div id="colDone" class="list small"></div></details>
+    </main>
+  </section>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
