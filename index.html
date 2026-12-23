@@ -143,12 +143,10 @@
     <div class="cart-summary" id="cartSummary">
       <div class="summary-row"><span data-i18n="total">المجموع</span><strong id="cartSubtotal">٠ د.ع</strong></div>
       <div class="order-fields">
-        <label class="order-field"><span data-i18n="table_label">رقم الطاولة</span>
-          <input id="tableInput" type="text" inputmode="numeric" maxlength="10" autocomplete="off" data-i18n-ph="table_ph" placeholder="مثال: 5" required></label>
-        <label class="order-field"><span data-i18n="name_label">الاسم (اختياري)</span>
-          <input id="nameInput" type="text" maxlength="40" autocomplete="off" data-i18n-ph="name_ph" placeholder="اسمك"></label>
-        <label class="order-field"><span data-i18n="note_label">ملاحظات (اختياري)</span>
-          <input id="noteInput" type="text" maxlength="200" autocomplete="off" data-i18n-ph="note_ph" placeholder="مثال: بدون سكر"></label>
+        <label class="order-field table-field"><span class="field-head"><span data-i18n="table_label">رقم الطاولة</span><em class="req" data-i18n="required">مطلوب</em></span>
+          <input id="tableInput" type="text" inputmode="numeric" maxlength="10" autocomplete="off" data-i18n-ph="table_ph" placeholder="5" required></label>
+        <button type="button" class="note-toggle" id="noteToggle" data-i18n="add_note">+ إضافة ملاحظة</button>
+        <input id="noteInput" class="note-input" type="text" maxlength="200" autocomplete="off" data-i18n-ph="note_ph" placeholder="مثال: بدون سكر" hidden>
       </div>
       <p class="order-note" data-i18n="order_note">اكتب رقم الطاولة وأرسل طلبك، ويوصل للكاشير مباشرة. الدفع عند الكاشير.</p>
       <button class="checkout-button" id="reviewOrder"><span data-i18n="review">إرسال الطلب</span> <span data-i18n="arrow">←</span></button>
