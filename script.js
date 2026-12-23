@@ -19,8 +19,8 @@ const T = {
     cart_empty_p: 'سلتك فارغة حالياً، اختار شي تحبه من المنيو.', see_menu: 'شوف المنيو ←',
     total: 'المجموع', order_note: 'اكتب رقم الطاولة وأرسل طلبك، ويوصل للكاشير مباشرة. الدفع عند الكاشير.',
     review: 'إرسال الطلب',
-    table_label: 'رقم الطاولة', name_label: 'الاسم (اختياري)', note_label: 'ملاحظات (اختياري)',
-    table_ph: 'مثال: 5', name_ph: 'اسمك', note_ph: 'مثال: بدون سكر',
+    table_label: 'رقم الطاولة', required: 'مطلوب', add_note: '+ إضافة ملاحظة',
+    table_ph: '5', note_ph: 'مثال: بدون سكر',
     sending: 'جاري الإرسال...', done_title: 'تم إرسال طلبك ✅',
     done_p: 'الكاشير استلم طلبك وراح يجهّزه. رقم طلبك:', new_order: 'طلب جديد',
     err_table: 'اكتب رقم الطاولة (حتى 10 خانات)',
@@ -49,8 +49,8 @@ const T = {
     cart_empty_p: 'Your cart is empty. Pick something you like from the menu.', see_menu: 'See the menu →',
     total: 'Total', order_note: 'Enter your table number and send your order. It goes straight to the cashier. Pay at the cashier.',
     review: 'Send order',
-    table_label: 'Table number', name_label: 'Name (optional)', note_label: 'Notes (optional)',
-    table_ph: 'e.g. 5', name_ph: 'Your name', note_ph: 'e.g. no sugar',
+    table_label: 'Table number', required: 'Required', add_note: '+ Add a note',
+    table_ph: '5', note_ph: 'e.g. no sugar',
     sending: 'Sending...', done_title: 'Order sent ✅',
     done_p: 'The cashier received your order and will prepare it. Your order number:', new_order: 'New order',
     err_table: 'Enter your table number (up to 10 characters)',
@@ -279,7 +279,6 @@ async function sendOrder() {
   const items = [...cart.entries()].map(([id, qty]) => ({ id, qty }));
   const data = {
     table,
-    name: document.querySelector('#nameInput').value.trim().slice(0, 40),
     note: document.querySelector('#noteInput').value.trim().slice(0, 200),
     items,
     status: 'new'
@@ -295,7 +294,8 @@ async function sendOrder() {
     doneCode = ref.id.slice(-4).toUpperCase();
     document.querySelector('#orderDoneCode').textContent = '#' + doneCode;
     cart.clear();
-    document.querySelector('#noteInput').value = '';
+    const ni = document.querySelector('#noteInput'); ni.value = ''; ni.hidden = true;
+    document.querySelector('#noteToggle').hidden = false;
     updateCart();
   } catch (e) {
     showToast(t(e && e.code === 'not_ready' ? 'err_notready' : 'err_send'));
@@ -505,3 +505,11 @@ applyLang();
   addEventListener('scroll', update, { passive: true });
   update();
 })();
+
+
+// زر "إضافة ملاحظة": يفتح الخانة عند الحاجة فقط
+document.querySelector('#noteToggle').addEventListener('click', (e) => {
+  e.currentTarget.hidden = true;
+  const ni = document.querySelector('#noteInput');
+  ni.hidden = false; ni.focus();
+});
